@@ -60,14 +60,12 @@ New with options...
 `Dev container configuration` で、次を選びます。
 
 ```text
-Rails 8.0.2.1 Ready
+Rails 8.1.4.1 Ready
 ```
-
-![](../images/codespaces-rails-ready.png)
 
 > [!IMPORTANT]
 > 第12回までと同じ設定のまま作成しないでください。
-> 必ず `Rails 8.0.2.1 Ready` を選びます。
+> 必ず `Rails 8.1.4.1 Ready` を選びます。
 > Rubyだけの環境を選ぶと、このPracticeで使うRailsが入っていません。
 
 ## Step 0-5：Codespaceを作成する
@@ -96,22 +94,25 @@ Codespaceの作成が始まったら、画面が切り替わるまで待ちま�
 Terminal → New Terminal
 ```
 
-## Step 0-6：Railsのバージョンを確認する
+## Step 0-6：作業場所とRuby・Railsのバージョンを確認する
 
 ターミナルで次のコマンドを実行します。
 
 ```bash
+cd /home/vscode
+pwd
+ruby -v
 rails --version
 ```
 
-次のように表示されることを確認します。
+作業場所が `/home/vscode`、Rubyの表示が `ruby 3.4.13` で始まり、Railsが次のように表示されることを確認します。
 
 ```text
-Rails 8.0.2.1
+Rails 8.1.4.1
 ```
 
 > [!IMPORTANT]
-> このPracticeでは Rails `8.0.2.1` を使います。
+> このPracticeでは Rails `8.1.4.1` の生成コマンドを使います。
 > 違うバージョンが表示された場合は、作業を進める前に教員へ確認してください。
 
 Railsのバージョンを確認できたら、TODOアプリの作成へ進みます。
@@ -127,7 +128,7 @@ TODOアプリでは、タスクを登録・表示・編集・削除します。
 ターミナルで次のコマンドを実行します。
 
 ```bash
-rails _8.0.2.1_ new todo_app
+rails _8.1.4.1_ new todo_app
 ```
 
 > [!CAUTION]
@@ -168,8 +169,10 @@ bin/rails --version
 次のように表示されることを確認します。
 
 ```text
-Rails 8.0.2.1
+Rails 8.1.4.1
 ```
+
+`rails new` は生成コマンドの版を指定します。アプリで使うRailsは `Gemfile` の条件に従って決まるため、`bin/rails --version` では `8.1.4.1` 以降の `8.1.x` が表示されることもあります。
 
 ## Step 1-4：Taskのscaffoldを作る
 
@@ -279,7 +282,7 @@ bin/rails server -b 0.0.0.0
 ## Step 1-8：TODOアプリをブラウザで開く
 
 Codespacesのポート3000のURLを開きます。
-ポートタブの `Application(3000)` にカーソルをあて、`転送されたアドレス` の 🌐 アイコンをクリックします。  
+ターミナルの隣にある `ポート` タブを開き、ポート番号 `3000` の行の `転送されたアドレス` にカーソルを合わせます。表示される 🌐 アイコンをクリックしてブラウザで開きます。
 
 ![](https://github.com/TORIFUKUKaiou/rails-dojo-year2-content/raw/main/images/open-rails-app.png)
 
@@ -338,7 +341,7 @@ Railsの復習を完了する
 
 ## Step 1-12：タスクを削除する
 
-作成したタスクの詳細画面を開きます。（1-13の直後は詳細画面です。）
+Step 1-11で保存した後に表示される、作成したタスクの詳細画面で操作します。
 
 削除ボタン（Destroy this task）をクリックします。
 
@@ -446,7 +449,7 @@ p[style*="green"] {
 
 ブラウザを再読み込みします。
 
-一覧画面、フォーム、ボタンの見た目が変わっていればOKです。
+一覧画面の背景色と余白が変わったことを確認します。`New task` をクリックして、フォームと登録ボタンの見た目も確認します。
 
 ## Step 1-14：TODOアプリのサーバーを止める
 
@@ -490,7 +493,7 @@ pwd
 ターミナルで次のコマンドを実行します。
 
 ```bash
-rails _8.0.2.1_ new book_app
+rails _8.1.4.1_ new book_app
 ```
 
 > [!CAUTION]
@@ -531,8 +534,10 @@ bin/rails --version
 次のように表示されることを確認します。
 
 ```text
-Rails 8.0.2.1
+Rails 8.1.4.1
 ```
+
+Step 1-3と同様に、`8.1.4.1` 以降の `8.1.x` が表示されることもあります。
 
 ## Step 2-4：Bookのscaffoldを作る
 
@@ -638,7 +643,7 @@ bin/rails server -b 0.0.0.0
 
 ## Step 2-8：読書メモアプリをブラウザで開く
 
-Codespacesのポート3000のURLを開きます。
+`ポート` タブでポート番号 `3000` の行を探し、`転送されたアドレス` の 🌐 アイコンをクリックします。
 
 URLの最後に `/books` を付けます。
 
@@ -809,7 +814,7 @@ p[style*="green"] {
 
 ブラウザを再読み込みします。
 
-一覧画面、フォーム、ボタンの見た目が変わっていればOKです。
+一覧画面の背景色と余白が変わったことを確認します。`New book` をクリックして、フォームと登録ボタンの見た目も確認します。
 
 ## Step 2-14：読書メモアプリのサーバーを止める
 
@@ -853,7 +858,7 @@ pwd
 ターミナルで次のコマンドを実行します。
 
 ```bash
-rails _8.0.2.1_ new expense_app
+rails _8.1.4.1_ new expense_app
 ```
 
 > [!CAUTION]
@@ -894,8 +899,10 @@ bin/rails --version
 次のように表示されることを確認します。
 
 ```text
-Rails 8.0.2.1
+Rails 8.1.4.1
 ```
+
+Step 1-3と同様に、`8.1.4.1` 以降の `8.1.x` が表示されることもあります。
 
 ## Step 3-4：Expenseのscaffoldを作る
 
@@ -1001,7 +1008,7 @@ bin/rails server -b 0.0.0.0
 
 ## Step 3-8：支出メモアプリをブラウザで開く
 
-Codespacesのポート3000のURLを開きます。
+`ポート` タブでポート番号 `3000` の行を探し、`転送されたアドレス` の 🌐 アイコンをクリックします。
 
 URLの最後に `/expenses` を付けます。
 
@@ -1028,9 +1035,9 @@ https://xxxxxxxx-3000.app.github.dev/expenses
 | Item | 昼食 |
 | Amount | 850 |
 | Category | 食費 |
-| Purchased on | 今日以降の日付 |
+| Purchased on | 今日の日付 |
 
-入力したら、登録ボタン（Create Expenses）をクリックします。
+入力したら、登録ボタン（Create Expense）をクリックします。
 
 支出の詳細画面が表示されればOKです。
 
@@ -1044,7 +1051,7 @@ https://xxxxxxxx-3000.app.github.dev/expenses
 
 ## Step 3-11：支出を編集する
 
-「Show this expenses」から詳細画面へ遷移し、編集リンク（Edit this expenses）をクリックします。
+「Show this expense」から詳細画面へ遷移し、編集リンク（Edit this expense）をクリックします。
 
 `Amount` を次のように変更します。
 
@@ -1058,7 +1065,7 @@ https://xxxxxxxx-3000.app.github.dev/expenses
 外食
 ```
 
-保存（Update Expenses）します。
+保存（Update Expense）します。
 
 変更後の金額とカテゴリが表示されればOKです。
 
@@ -1066,7 +1073,7 @@ https://xxxxxxxx-3000.app.github.dev/expenses
 
 作成した支出の詳細画面を開きます。（3-11の直後は詳細画面です。）
 
-削除ボタン（Destroy this expenses）をクリックします。
+削除ボタン（Destroy this expense）をクリックします。
 
 一覧画面に戻り、作成した支出が表示されなくなっていればOKです。
 
@@ -1172,7 +1179,7 @@ p[style*="green"] {
 
 ブラウザを再読み込みします。
 
-一覧画面、フォーム、ボタンの見た目が変わっていればOKです。
+一覧画面の背景色と余白が変わったことを確認します。`New expense` をクリックして、フォームと登録ボタンの見た目も確認します。
 
 ## Step 3-14：支出メモアプリのサーバーを止める
 
@@ -1198,7 +1205,7 @@ Ctrl + C
 
 | 同じだったところ | 内容 |
 |---|---|
-| アプリ作成 | `rails _8.0.2.1_ new アプリ名` を実行した |
+| アプリ作成 | `rails _8.1.4.1_ new アプリ名` を実行した |
 | scaffold | `bin/rails generate scaffold ...` を実行した |
 | データベース反映 | `bin/rails db:migrate` を実行した |
 | サーバー起動 | `bin/rails server -b 0.0.0.0` を実行した |
